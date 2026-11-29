@@ -335,11 +335,7 @@
     }
 
     function getGameHref(game) {
-        const slug = String(game.title || "game")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-+|-+$/g, "") || "game";
-        return `/games/${encodeURIComponent(game.id)}/${encodeURIComponent(slug)}`;
+        return `game?id=${encodeURIComponent(game.id)}`;
     }
 
     function isPublicGame(game) {
