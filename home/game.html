@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>game -redirection</title>
+</head>
+<body>
+  <a id="nvx-link" href="https://novrex.lol/game">Continue to Game</a>
+
+  <script>
+    const id = new URLSearchParams(window.location.search).get("id");
+    const link = document.getElementById("nvx-link");
+    if (id && id.trim() !== "") {
+      const targetUrl = "https://novrex.lol/game?id=" + encodeURIComponent(id.trim());
+      link.href = targetUrl;
+      window.location.replace(targetUrl);
+    }
+  </script>
+</body>
+</html>
